@@ -3,7 +3,7 @@
  * Plugin Name:       Ship Sheep Supplier Feed Sync for WooCommerce
  * Plugin URI:        https://infinityplugins.com/ship-sheep/
  * Description:       Connect your WooCommerce store to a dropshipping supplier with a CSV or XML feed: browse the supplier catalog, create products in bulk and keep stock and prices up to date.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Author:            Infinity Plugins
  * Author URI:        https://infinityplugins.com/
  * License:           GPLv2 or later
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHIP_SHEEP_VERSION', '1.0.3' );
+define( 'SHIP_SHEEP_VERSION', '1.0.4' );
 define( 'SHIP_SHEEP_FILE', __FILE__ );
 define( 'SHIP_SHEEP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHIP_SHEEP_URL', plugin_dir_url( __FILE__ ) );

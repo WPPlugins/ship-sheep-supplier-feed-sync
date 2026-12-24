@@ -64,7 +64,7 @@ final class Ship_Sheep_Admin {
 		if ( $items ) {
 			echo '<ul class="dropsheep-pro-list">';
 			foreach ( $items as $it ) {
-				echo '<li><span class="dashicons dashicons-yes" aria-hidden="true"></span>' . esc_html( $it ) . '</li>';
+				echo '<li>' . esc_html( $it ) . '</li>';
 			}
 			echo '</ul>';
 		}

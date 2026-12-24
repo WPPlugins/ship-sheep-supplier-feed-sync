@@ -109,7 +109,7 @@
 				'<td style="padding-left:' + ( 10 + ( r.depth - 1 ) * 18 ) + 'px">' + esc( r.name ) + ( r.pt ? ' <span class="pt">(' + esc( r.pt ) + ')</span>' : '' ) +
 					( r.depth > 1 ? '<span class="path">' + esc( r.path ) + '</span>' : '' ) + '</td>' +
 				'<td class="num">' + r.cnt + ( r.store ? ' / ' + r.store : '' ) + '</td>' +
-				'<td><select name="dropsheep_map[' + esc( r.id ) + ']" aria-label="Categoria da loja para ' + esc( r.name ) + '">' + opts + '</select></td>' +
+				'<td><select name="dropsheep_map[' + esc( r.id ) + ']" aria-label="' + esc( __( 'Store category for ' ) + r.name ) + '">' + opts + '</select></td>' +
 				'<td class="dropsheep-cm-sug">' + sug + '</td></tr>';
 		} ).join( '' );
 

@@ -199,4 +199,11 @@ return array (
   194 => '<details><summary>First records with the current mapping</summary><div class="dropsheep-scroll"><table class="widefat striped dropsheep-mini"><thead><tr>',
   195 => '<p class="dropsheep-note">No record was valid with the current mapping. Fill in the required fields (marked with *) and test again.</p>',
   196 => 'Could not read the feed.',
+  197 => ' selected',
+  198 => 'Store category for ',
+  199 => 'Filters',
+  200 => 'Expand',
+  201 => 'Sort',
+  202 => 'View details of ',
+  203 => 'Image ',
 );

@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,11 @@ Deleting Ship Sheep always removes its scheduled tasks. Its supplier, catalog an
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed: the catalog selection bar showed "selecionados" instead of the translated "selected".
+* Fixed: Pro feature lists showed two check marks per line.
+* Fixed: some screen reader labels in the catalog were not translated.
+
 = 1.0.3 =
 * Author and plugin links now point to Infinity Plugins (infinityplugins.com), the owner of Ship Sheep.
 
@@ -117,6 +122,9 @@ Deleting Ship Sheep always removes its scheduled tasks. Its supplier, catalog an
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Small interface fixes in the catalog and the Pro feature lists.
 
 = 1.0.3 =
 Author details updated.

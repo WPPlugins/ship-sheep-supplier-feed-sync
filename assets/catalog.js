@@ -190,7 +190,7 @@
 			return false;
 		}
 
-		var layout = h( '<div class="dropsheep-cat-layout"><aside class="dropsheep-cat-filters" aria-label="Filtros"></aside><main class="dropsheep-cat-main"></main></div>' );
+		var layout = h( '<div class="dropsheep-cat-layout"><aside class="dropsheep-cat-filters" aria-label="' + esc( __( 'Filters' ) ) + '"></aside><main class="dropsheep-cat-main"></main></div>' );
 		root.appendChild( layout );
 		els.filters = layout.querySelector( 'aside' );
 		els.main = layout.querySelector( 'main' );
@@ -401,7 +401,7 @@
 				? '<span class="n"><span class="dropsheep-dot" style="background:' + esc( n.color ) + '"></span>' + esc( n.n ) + '</span>'
 				: '<label><input type="checkbox" value="' + esc( n.id ) + '"' + ( state.cat.indexOf( n.id ) > -1 ? ' checked' : '' ) + '> <span class="n">' + esc( n.n ) + '</span> <span class="c">' + int.format( n.count ) + '</span></label>';
 			return '<li class="' + ( open ? '' : 'closed' ) + ( n.root ? ' root' : '' ) + '"><div class="row">' +
-				'<button type="button" class="tog" aria-label="Expandir"' + ( has ? '' : ' disabled' ) + '>' + ( open ? '▾' : '▸' ) + '</button>' + label + '</div>' +
+				'<button type="button" class="tog" aria-label="' + esc( __( 'Expand' ) ) + '"' + ( has ? '' : ' disabled' ) + '>' + ( open ? '▾' : '▸' ) + '</button>' + label + '</div>' +
 				( has ? '<ul>' + n.children.map( node ).join( '' ) + '</ul>' : '' ) + '</li>';
 		}
 		function drawCats() {
@@ -465,7 +465,7 @@
 			'<div class="dropsheep-cat-toolbar">' +
 				'<input type="search" placeholder="' + esc( __( 'Search by name, brand, reference, EAN or ID' ) ) + '" aria-label="' + esc( __( 'Search products' ) ) + '" value="' + esc( state.s ) + '">' +
 				'<select data-sup aria-label="' + esc( __( 'Supplier' ) ) + '">' + supOptions() + '</select>' +
-				'<select data-sort aria-label="Ordenar">' + opts + '</select>' +
+				'<select data-sort aria-label="' + esc( __( 'Sort' ) ) + '">' + opts + '</select>' +
 			'</div>'
 		) );
 		els.main.appendChild( h( __( '<div class="dropsheep-cat-toolbar"><span class="count" aria-live="polite"></span><button type="button" class="button" data-page-all>Select this page</button></div>' ) ) );
@@ -635,7 +635,7 @@
 		return '<article class="dropsheep-pcard' + ( on ? ' sel' : '' ) + '" data-uid="' + esc( p.uid ) + '">' +
 			'<label class="pick" title="' + esc( __( 'Select' ) ) + '"><input type="checkbox"' + ( on ? ' checked' : '' ) + ' aria-label="' + esc( __( 'Select' ) ) + ' ' + esc( p.name ) + '"></label>' +
 			'<div class="tags">' + tags + '</div>' +
-			'<button type="button" class="img" aria-label="Ver detalhes de ' + esc( p.name ) + '">' +
+			'<button type="button" class="img" aria-label="' + esc( __( 'View details of ' ) + p.name ) + '">' +
 				( p.thumb ? '<img src="' + esc( p.thumb ) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : __( '<span class="noimg">No image</span>' ) ) +
 			'</button>' +
 			'<div class="body">' +
@@ -717,7 +717,7 @@
 		if ( ! els.tray ) return;
 		var running = createRun && createRun.status === 'running';
 		els.tray.classList.toggle( 'on', sel.length > 0 || running );
-		els.tray.querySelector( '.num' ).textContent = sel.length === 1 ? __( '1 selected' ) : int.format( sel.length ) + ' selecionados';
+		els.tray.querySelector( '.num' ).textContent = sel.length === 1 ? __( '1 selected' ) : int.format( sel.length ) + __( ' selected' );
 		var cb = els.tray.querySelector( '[data-create]' );
 		cb.textContent = running ? __( 'Creating products… ' ) + createRun.processed + '/' + createRun.total : __( 'Create in store' );
 		cb.disabled = ! running && ! sel.length;
@@ -782,7 +782,7 @@
 			var gal = '<div class="dropsheep-gal"><div class="main">' + ( imgs[ 0 ] ? '<img src="' + esc( imgs[ 0 ] ) + '" alt="" referrerpolicy="no-referrer">' : __( '<p class="dropsheep-note" style="padding:20px">No images.</p>' ) ) + '</div>';
 			if ( imgs.length > 1 ) {
 				gal += '<div class="thumbs">' + imgs.map( function ( src, i ) {
-					return '<button type="button" data-src="' + esc( src ) + '" aria-label="Imagem ' + ( i + 1 ) + '"' + ( i === 0 ? ' aria-current="true"' : '' ) + '><img src="' + esc( src.replace( 'large_default', 'small_default' ) ) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
+					return '<button type="button" data-src="' + esc( src ) + '" aria-label="' + esc( __( 'Image ' ) + ( i + 1 ) ) + '"' + ( i === 0 ? ' aria-current="true"' : '' ) + '><img src="' + esc( src.replace( 'large_default', 'small_default' ) ) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
 				} ).join( '' ) + '</div>';
 			}
 			gal += '<p class="dropsheep-note">' + imgs.length + ( imgs.length === 1 ? __( ' image' ) : ' imagens' ) + __( ' at the supplier.</p></div>' );
