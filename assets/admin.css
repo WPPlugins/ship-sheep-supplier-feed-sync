@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Dropsheep: ecrãs de administração.
+   Monocromático como o logótipo (tinta sobre lã) com um verde-prado para os
+   estados positivos. Só CSS, sem fontes nem imagens externas.
+   ========================================================================== */
+
+body.dropsheep-screen {
+	--ds-ink: #141414;
+	--ds-ink-2: #2d2d2b;
+	--ds-text: #2a2927;
+	--ds-muted: #6f6c66;
+	--ds-line: #e8e5df;
+	--ds-line-2: #d5d1c8;
+	--ds-bg: #f7f6f3;
+	--ds-panel: #fff;
+	--ds-soft: #f2f0ec;
+	--ds-accent: #2e9e6a;
+	--ds-accent-ink: #1d6b47;
+	--ds-accent-soft: #e7f4ec;
+	--ds-warn-ink: #8a5a00;
+	--ds-warn-soft: #fcf1d6;
+	--ds-danger: #c2362b;
+	--ds-danger-soft: #fbe8e5;
+	--ds-r: 14px;
+	--ds-r-sm: 9px;
+	--ds-shadow: 0 1px 2px rgba(20, 20, 20, .04);
+	--ds-shadow-lg: 0 6px 20px rgba(20, 20, 20, .07);
+	--ds-ring: 0 0 0 3px rgba(46, 158, 106, .22);
+	background: var(--ds-bg);
+}
+.dropsheep-screen #wpcontent, .dropsheep-screen #wpbody-content { background: var(--ds-bg); }
+/* O atributo «hidden» ganha sempre aos estilos de botões e caixas abaixo. */
+.dropsheep-screen .wrap [hidden] { display: none !important; }
+.dropsheep-screen .wrap { color: var(--ds-text); }
+.dropsheep-screen .wrap a { color: var(--ds-ink); text-decoration-color: var(--ds-line-2); text-underline-offset: 2px; }
+.dropsheep-screen .wrap a:hover { color: var(--ds-accent-ink); text-decoration-color: currentColor; }
+.dropsheep-screen .wrap a:focus, .dropsheep-screen .wrap button:focus, .dropsheep-screen .wrap .button:focus { box-shadow: var(--ds-ring); outline: 0; }
+
+/* Logótipo */
+.dropsheep-logo { display: inline-block; flex: none; color: var(--ds-ink); }
+.dropsheep-logo { height: auto; }
+
+/* --------------------------------------------------------------------------
+   Cabeçalho e navegação
+   -------------------------------------------------------------------------- */
+.dropsheep-brand { display: flex; align-items: center; gap: 14px; padding: 14px 0 18px; flex-wrap: wrap; }
+.dropsheep-brand-txt { min-width: 0; }
+.dropsheep-brand h1 { margin: 0; padding: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; color: var(--ds-ink); display: flex; align-items: center; gap: 8px; }
+.dropsheep-brand p { margin: 2px 0 0; color: var(--ds-muted); font-size: 13px; }
+.dropsheep-ver { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--ds-muted); background: var(--ds-panel); border: 1px solid var(--ds-line); border-radius: 999px; padding: 1px 8px; }
+.dropsheep-brand-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.dropsheep-screen .wp-header-end { margin: 0; visibility: hidden; height: 0; border: 0; }
+
+.dropsheep-nav { display: flex; gap: 2px; padding: 4px; margin: 0 0 6px; background: var(--ds-panel); border: 1px solid var(--ds-line); border-radius: 12px; overflow-x: auto; scrollbar-width: none; box-shadow: var(--ds-shadow); }
+.dropsheep-nav::-webkit-scrollbar { display: none; }
+.dropsheep-screen .wrap .dropsheep-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--ds-r-sm); color: var(--ds-muted); font-weight: 500; white-space: nowrap; text-decoration: none; transition: background-color .15s, color .15s; }
+.dropsheep-nav .dashicons { font-size: 16px; width: 16px; height: 16px; line-height: 16px; flex: none; }
+.dropsheep-screen .wrap .dropsheep-nav a:hover { background: var(--ds-soft); color: var(--ds-ink); }
+.dropsheep-screen .wrap .dropsheep-nav a.is-active { background: var(--ds-ink); color: #fff; }
+
+.dropsheep-body { margin-top: 18px; max-width: 1240px; }
+.dropsheep-pagehead { margin: 0 0 16px; }
+.dropsheep-pagehead h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: var(--ds-ink); }
+.dropsheep-pagehead p { margin: 4px 0 0; color: var(--ds-muted); font-size: 13.5px; }
+
+/* --------------------------------------------------------------------------
+   Controlos do WordPress, dentro dos ecrãs do Dropsheep
+   -------------------------------------------------------------------------- */
+.dropsheep-screen .wrap .button, .dropsheep-screen .dropsheep-tray .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--ds-r-sm); border: 1px solid var(--ds-line-2); background: var(--ds-panel); color: var(--ds-ink); font-weight: 500; line-height: 1.2; box-shadow: none; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
+.dropsheep-screen .wrap .button:hover { background: var(--ds-soft); border-color: var(--ds-ink); color: var(--ds-ink); }
+.dropsheep-screen .wrap .button-primary { background: var(--ds-ink); border-color: var(--ds-ink); color: #fff; }
+.dropsheep-screen .wrap .button-primary:hover, .dropsheep-screen .wrap .button-primary:focus { background: var(--ds-ink-2); border-color: var(--ds-ink-2); color: #fff; }
+.dropsheep-screen .wrap .button-hero { min-height: 46px; padding: 0 22px; font-size: 14px; }
+.dropsheep-screen .wrap .button-large { min-height: 42px; padding: 0 20px; }
+.dropsheep-screen .wrap .button[disabled], .dropsheep-screen .wrap .button:disabled { opacity: .5; }
+.dropsheep-screen .wrap .dashicons::before, .dropsheep-screen .dropsheep-tray .dashicons::before { display: block; font-size: inherit; line-height: inherit; width: auto; height: auto; }
+.dropsheep-screen .wrap .button .dashicons { font-size: 18px; width: 18px; height: 18px; line-height: 18px; margin: 0; vertical-align: middle; flex: none; }
+.dropsheep-screen .wrap .button-link { color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-line-2); text-underline-offset: 2px; }
+.dropsheep-screen .wrap .button-link:hover { color: var(--ds-accent-ink); }
+.dropsheep-screen .wrap .button-link.dropsheep-danger, .dropsheep-danger { color: var(--ds-danger) !important; }
+
+.dropsheep-screen .wrap input[type=text], .dropsheep-screen .wrap input[type=url], .dropsheep-screen .wrap input[type=email], .dropsheep-screen .wrap input[type=number], .dropsheep-screen .wrap input[type=password], .dropsheep-screen .wrap input[type=search], .dropsheep-screen .wrap select, .dropsheep-screen .wrap textarea { border-radius: 8px; border-color: var(--ds-line-2); min-height: 36px; color: var(--ds-text); box-shadow: none; }
+.dropsheep-screen .wrap textarea { padding: 8px 10px; }
+.dropsheep-screen .wrap input:focus, .dropsheep-screen .wrap select:focus, .dropsheep-screen .wrap textarea:focus { border-color: var(--ds-accent); box-shadow: var(--ds-ring); outline: 0; }
+.dropsheep-screen .wrap select:hover { color: var(--ds-ink); }
+.dropsheep-screen .wrap input[type=checkbox], .dropsheep-screen .wrap input[type=radio] { border-color: var(--ds-line-2); }
+.dropsheep-screen .wrap input[type=checkbox]:checked { background: var(--ds-ink); border-color: var(--ds-ink); }
+.dropsheep-screen .wrap input[type=checkbox]:checked::before { content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E"); }
+.dropsheep-screen .wrap input[type=radio]:checked { border-color: var(--ds-ink); }
+.dropsheep-screen .wrap input[type=radio]:checked::before { background: var(--ds-ink); }
+.dropsheep-screen .wrap input[type=color].dropsheep-color { width: 40px; height: 36px; padding: 2px; border-radius: 8px; border: 1px solid var(--ds-line-2); background: var(--ds-panel); vertical-align: middle; cursor: pointer; }
+
+.dropsheep-screen .wrap .description, .dropsheep-muted, .dropsheep-note { color: var(--ds-muted); }
+.dropsheep-screen .wrap .description { font-size: 12.5px; margin-top: 6px; }
+.dropsheep-note { font-size: 12px; }
+.dropsheep-screen .wrap code { background: var(--ds-soft); border-radius: 5px; padding: 1px 5px; font-size: 12px; }
+.dropsheep-strong { font-weight: 600; }
+
+.dropsheep-screen .wrap .notice { border-radius: 10px; border: 1px solid var(--ds-line); border-left-width: 4px; box-shadow: var(--ds-shadow); margin: 12px 0; }
+.dropsheep-screen .wrap .notice-success { border-left-color: var(--ds-accent); }
+.dropsheep-screen .wrap .notice-warning { border-left-color: #dba617; }
+.dropsheep-screen .wrap .notice-error { border-left-color: var(--ds-danger); }
+
+/* --------------------------------------------------------------------------
+   Cartões, tabelas e formulários
+   -------------------------------------------------------------------------- */
+.dropsheep-card { background: var(--ds-panel); border: 1px solid var(--ds-line); border-radius: var(--ds-r); padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--ds-shadow); }
+.dropsheep-card > h2, .dropsheep-card h2:first-child { margin: 0 0 14px; font-size: 16px; font-weight: 650; color: var(--ds-ink); display: flex; align-items: center; gap: 10px; }
+.dropsheep-card h3 { font-size: 14px; color: var(--ds-ink); }
+.dropsheep-card-flush { padding: 0; overflow: hidden; }
+.dropsheep-card-flush > .dropsheep-head { padding: 18px 24px; margin: 0; border-bottom: 1px solid var(--ds-line); }
+.dropsheep-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.dropsheep-head h2 { margin: 0 !important; }
+.dropsheep-head p { margin: 2px 0 0; }
+.dropsheep-step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ds-ink); color: #fff; font-size: 12px; font-weight: 700; flex: none; }
+
+.dropsheep-card .form-table { margin: 0; }
+.dropsheep-card .form-table tr + tr { border-top: 1px solid var(--ds-line); }
+.dropsheep-card .form-table th { width: 210px; padding: 16px 20px 16px 0; font-weight: 600; color: var(--ds-ink); }
+.dropsheep-card .form-table td { padding: 14px 0; }
+.dropsheep-card .form-table td > label + br + label, .dropsheep-card .form-table td label { line-height: 1.7; }
+
+.dropsheep-screen .wrap .widefat { border: 1px solid var(--ds-line); border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; box-shadow: none; }
+.dropsheep-card-flush .widefat, .dropsheep-card .dropsheep-scroll > .widefat { border: 0; border-radius: 0; }
+.dropsheep-screen .wrap .widefat thead th, .dropsheep-screen .wrap .widefat thead td { background: var(--ds-soft); color: var(--ds-muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--ds-line); padding: 10px 14px; }
+.dropsheep-screen .wrap .widefat tbody td, .dropsheep-screen .wrap .widefat tbody th { padding: 12px 14px; border-bottom: 1px solid var(--ds-line); vertical-align: middle; }
+.dropsheep-screen .wrap .widefat tbody tr:last-child > * { border-bottom: 0; }
+.dropsheep-screen .wrap .widefat tbody tr:hover > * { background: #fbfaf8; }
+.dropsheep-screen .wrap .striped > tbody > :nth-child(odd) { background: transparent; }
+.dropsheep-table td, .dropsheep-table th { vertical-align: middle; }
+.dropsheep-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.dropsheep-actions form, .dropsheep-row-actions form { display: inline-block; margin: 0; }
+.dropsheep-row-actions { white-space: nowrap; text-align: right; }
+.dropsheep-row-actions > * + * { margin-left: 12px; }
+.dropsheep-row-actions .button-link { vertical-align: baseline; }
+table.dropsheep-rules input[type=number] { width: 90px; }
+.dropsheep-scroll { overflow: auto; max-width: 100%; }
+
+/* Estados */
+.dropsheep-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; background: var(--ds-soft); color: var(--ds-muted); white-space: nowrap; }
+.dropsheep-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+.dropsheep-pill.done { background: var(--ds-accent-soft); color: var(--ds-accent-ink); }
+.dropsheep-pill.error { background: var(--ds-danger-soft); color: var(--ds-danger); }
+.dropsheep-pill.running, .dropsheep-pill.queued { background: var(--ds-warn-soft); color: var(--ds-warn-ink); }
+.dropsheep-up { color: var(--ds-accent-ink); }
+.dropsheep-down { color: var(--ds-danger); }
+.dropsheep-ok { color: var(--ds-accent); font-size: 10px; vertical-align: middle; }
+.dropsheep-req { color: var(--ds-danger); }
+.dropsheep-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 0 2px var(--ds-panel), 0 0 0 3px var(--ds-line); }
+.dropsheep-bar { display: inline-block; width: 160px; height: 6px; background: var(--ds-line); border-radius: 3px; overflow: hidden; vertical-align: middle; margin-left: 8px; }
+.dropsheep-bar span { display: block; height: 100%; background: var(--ds-accent); }
+
+/* Números do painel */
+.dropsheep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.dropsheep-stat { background: var(--ds-soft); border-radius: 12px; padding: 14px 16px; color: var(--ds-muted); font-size: 12.5px; }
+.dropsheep-stat b { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 22px; font-weight: 700; color: var(--ds-ink); margin: 6px 0 4px; letter-spacing: -.01em; }
+.dropsheep-stat b .dropsheep-pill { font-size: 11.5px; letter-spacing: 0; }
+
+.dropsheep-hero { display: flex; align-items: center; gap: 28px; padding: 28px 32px; background: radial-gradient(120% 140% at 100% 0, var(--ds-accent-soft) 0, var(--ds-panel) 55%); }
+.dropsheep-hero h2 { font-size: 20px !important; margin: 0 0 6px !important; }
+.dropsheep-hero p { max-width: 60ch; }
+.dropsheep-empty { text-align: center; padding: 48px 24px; }
+.dropsheep-empty .dropsheep-logo { margin: 0 auto 12px; display: block; }
+.dropsheep-empty h2 { justify-content: center; font-size: 18px !important; margin-bottom: 6px !important; }
+.dropsheep-empty p { color: var(--ds-muted); max-width: 52ch; margin: 0 auto; }
+.dropsheep-empty .dropsheep-empty-actions { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* Opções em cartão (modos de preço, etc.) */
+.dropsheep-modes label { display: block; padding: 12px 14px; border: 1px solid var(--ds-line); border-radius: 12px; margin-bottom: 8px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.dropsheep-modes label:hover { border-color: var(--ds-line-2); }
+.dropsheep-modes label:has(input:checked) { border-color: var(--ds-ink); background: #fbfaf8; box-shadow: inset 0 0 0 1px var(--ds-ink); }
+.dropsheep-modes small { display: block; color: var(--ds-muted); margin: 4px 0 0 24px; }
+.dropsheep-inline { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+.dropsheep-pages { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dropsheep-sup-pick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 16px; }
+
+/* Mapeamento de categorias */
+.dropsheep-cm-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+table.dropsheep-cm td { vertical-align: middle; }
+table.dropsheep-cm .num { text-align: right; white-space: nowrap; width: 90px; }
+table.dropsheep-cm select { max-width: 360px; width: 100%; }
+table.dropsheep-cm .pt { color: var(--ds-muted); font-size: 12px; }
+table.dropsheep-cm .path { display: block; color: var(--ds-muted); font-size: 11px; }
+.dropsheep-screen .wrap table.dropsheep-cm tr.is-changed td { background: var(--ds-warn-soft); }
+table.dropsheep-cm tr.is-root td:first-child { font-weight: 600; }
+.dropsheep-cm-sug { font-size: 12px; color: var(--ds-text); }
+.dropsheep-cm-why { display: block; color: var(--ds-muted); font-size: 11px; }
+.dropsheep-cm-changes { color: var(--ds-warn-ink); }
+
+/* --------------------------------------------------------------------------
+   Fornecedores
+   -------------------------------------------------------------------------- */
+.dropsheep-pick-group + .dropsheep-pick-group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--ds-line); }
+.dropsheep-pick-group header { margin-bottom: 12px; }
+.dropsheep-pick-group h3 { margin: 0; font-size: 15px; font-weight: 650; color: var(--ds-ink); }
+.dropsheep-pick-group header p { margin: 3px 0 0; color: var(--ds-muted); }
+.dropsheep-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.dropsheep-screen .wrap .dropsheep-preset { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--ds-line); border-radius: 12px; background: var(--ds-panel); color: var(--ds-ink); text-decoration: none; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.dropsheep-screen .wrap .dropsheep-preset:hover { border-color: var(--ds-ink); box-shadow: var(--ds-shadow-lg); transform: translateY(-1px); color: var(--ds-ink); }
+.dropsheep-screen .wrap .dropsheep-preset:focus-visible, .dropsheep-preset:has(input:focus-visible) { box-shadow: var(--ds-ring); border-color: var(--ds-accent); outline: 0; }
+.dropsheep-preset-mono { color: #141414; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: color-mix(in srgb, currentColor 13%, #fff); font-size: 15px; font-weight: 800; letter-spacing: -.02em; flex: none; }
+.dropsheep-preset-ico.dashicons { width: 44px; height: 44px; line-height: 44px; font-size: 22px; text-align: center; border-radius: 11px; background: var(--ds-soft); color: var(--ds-ink); }
+.dropsheep-preset-txt { min-width: 0; }
+.dropsheep-preset-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; padding-right: 16px; }
+.dropsheep-preset-name strong { font-size: 14px; font-weight: 650; margin-right: 2px; }
+.dropsheep-preset-line { display: block; color: var(--ds-muted); font-size: 12.5px; line-height: 1.45; margin-top: 3px; }
+.dropsheep-tag-fmt, .dropsheep-tag-soon { font-size: 10px; line-height: 1.5; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--ds-soft); color: var(--ds-muted); white-space: nowrap; }
+.dropsheep-tag-soon { background: var(--ds-warn-soft); color: var(--ds-warn-ink); letter-spacing: .02em; }
+.dropsheep-preset-go.dashicons { font-size: 20px; width: 20px; height: 20px; line-height: 20px; position: absolute; right: 12px; bottom: 12px; color: var(--ds-ink); opacity: 0; transition: opacity .15s, transform .15s; transform: translateX(-4px); }
+.dropsheep-preset:hover .dropsheep-preset-go { opacity: 1; transform: none; }
+.dropsheep-screen .wrap .dropsheep-preset.is-soon { cursor: not-allowed; background: var(--ds-bg); border-style: dashed; box-shadow: none; transform: none; }
+.dropsheep-preset.is-soon .dropsheep-preset-mono, .dropsheep-preset.is-soon .dropsheep-preset-name strong, .dropsheep-preset.is-soon .dropsheep-preset-line { opacity: .6; }
+.dropsheep-screen .wrap .dropsheep-preset.is-soon:hover { border-color: var(--ds-line-2); }
+.dropsheep-preset-check.dashicons { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--ds-ink); color: #fff; font-size: 18px; line-height: 22px; display: none; }
+.dropsheep-screen .wrap .dropsheep-preset:has(input:checked) { border-color: var(--ds-ink); box-shadow: inset 0 0 0 1px var(--ds-ink); }
+.dropsheep-preset:has(input:checked) .dropsheep-preset-check { display: block; }
+.dropsheep-presets-radio { margin: 16px 0 8px; }
+.dropsheep-soon-h { margin: 18px 0 8px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ds-muted); }
+.dropsheep-presets.is-soon-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.dropsheep-presets.is-soon-list .dropsheep-preset { padding: 10px 12px; gap: 10px; grid-template-columns: 32px minmax(0, 1fr); }
+.dropsheep-presets.is-soon-list .dropsheep-preset-mono { width: 32px; height: 32px; border-radius: 8px; font-size: 12px; }
+.dropsheep-presets.is-soon-list .dropsheep-preset-line { display: none; }
+.dropsheep-presets.is-soon-list .dropsheep-tag-soon { display: none; }
+
+.dropsheep-formhead { margin: 0 0 18px; }
+.dropsheep-screen .wrap a.dropsheep-back { display: inline-flex; align-items: center; gap: 2px; color: var(--ds-muted); text-decoration: none; font-weight: 500; }
+.dropsheep-screen .wrap a.dropsheep-back:hover { color: var(--ds-ink); }
+.dropsheep-back .dashicons { font-size: 16px; width: 16px; height: 16px; line-height: 16px; }
+.dropsheep-formhead-title { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.dropsheep-formhead-title h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.015em; color: var(--ds-ink); }
+.dropsheep-formhead-title p { margin: 2px 0 0; color: var(--ds-muted); }
+.dropsheep-callout .dashicons { flex: none; font-size: 20px; width: 20px; height: 20px; line-height: 20px; }
+.dropsheep-callout { display: flex; gap: 10px; align-items: flex-start; background: var(--ds-accent-soft); border: 1px solid color-mix(in srgb, var(--ds-accent) 25%, #fff); color: var(--ds-accent-ink); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
+.dropsheep-callout p { margin: 0; line-height: 1.55; }
+
+details.dropsheep-adv > summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 4px; position: relative; padding-right: 40px; }
+details.dropsheep-adv > summary::-webkit-details-marker { display: none; }
+details.dropsheep-adv > summary::after { content: ""; position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; border-right: 2px solid var(--ds-ink); border-bottom: 2px solid var(--ds-ink); transform: rotate(45deg); transition: transform .15s; }
+details.dropsheep-adv[open] > summary::after { transform: rotate(-135deg); top: 10px; }
+details.dropsheep-adv[open] > summary { margin-bottom: 8px; }
+.dropsheep-adv-t { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 650; color: var(--ds-ink); }
+details.dropsheep-adv > summary .dropsheep-muted { padding-left: 34px; }
+
+.dropsheep-savebar { position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 24px; padding: 12px 14px 12px 18px; background: rgba(255, 255, 255, .94); border: 1px solid var(--ds-line); border-radius: var(--ds-r); box-shadow: var(--ds-shadow-lg); }
+.dropsheep-savebar-sp { flex: 1; }
+
+.dropsheep-subtabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; margin: 4px 0 14px; background: var(--ds-soft); border-radius: 11px; }
+.dropsheep-screen .wrap .dropsheep-subtabs a { padding: 7px 14px; border-radius: 8px; color: var(--ds-muted); text-decoration: none; font-weight: 500; }
+.dropsheep-screen .wrap .dropsheep-subtabs a:hover { color: var(--ds-ink); }
+.dropsheep-screen .wrap .dropsheep-subtabs a.active { background: var(--ds-panel); color: var(--ds-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(20, 20, 20, .08); }
+.dropsheep-auth-f { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dropsheep-test-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 12px; padding: 12px 14px; background: var(--ds-soft); border-radius: 12px; }
+.dropsheep-test-out details { margin: 8px 0; }
+.dropsheep-test-out summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
+.dropsheep-test-out .dropsheep-mini { max-height: 320px; }
+.dropsheep-feed > h3 { margin: 22px 0 10px; }
+.dropsheep-map td { vertical-align: middle; }
+.dropsheep-map .dropsheep-map-in { width: 100%; max-width: 320px; }
+.dropsheep-map td.dropsheep-ex { color: var(--ds-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.dropsheep-mini { border-collapse: collapse; }
+table.dropsheep-mini th, table.dropsheep-mini td { padding: 4px 8px; text-align: left; font-size: 12px; }
+.dropsheep-color { width: 44px; height: 28px; padding: 0 2px; vertical-align: middle; }
+
+/* --------------------------------------------------------------------------
+   Assistente
+   -------------------------------------------------------------------------- */
+.dropsheep-wizard { max-width: 940px; }
+.dropsheep-steps { display: flex; list-style: none; margin: 4px 0 18px; padding: 0; counter-reset: s; }
+.dropsheep-steps li { counter-increment: s; flex: 1; display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ds-muted); font-size: 13px; font-weight: 500; min-width: 0; }
+.dropsheep-steps li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dropsheep-steps li::before { content: counter(s); display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ds-line-2); background: var(--ds-panel); font-size: 12px; font-weight: 700; color: var(--ds-muted); }
+.dropsheep-steps li:not(:last-child)::after { content: ""; flex: 1; min-width: 12px; height: 2px; border-radius: 1px; background: var(--ds-line); margin: 0 6px; }
+.dropsheep-steps li.done::before { content: "✓"; background: var(--ds-accent); border-color: var(--ds-accent); color: #fff; }
+.dropsheep-steps li.done::after { background: var(--ds-accent); }
+.dropsheep-steps li.current { color: var(--ds-ink); font-weight: 650; }
+.dropsheep-steps li.current::before { background: var(--ds-ink); border-color: var(--ds-ink); color: #fff; }
+.dropsheep-wizard-card { padding: 30px 34px; }
+.dropsheep-wizard-card > form > h2, .dropsheep-wizard-card > h2 { font-size: 20px !important; }
+.dropsheep-wizard-nav { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--ds-line); }
+.dropsheep-wizard-nav .button-primary { margin-left: auto; }
+.dropsheep-wizard-exit { text-align: center; color: var(--ds-muted); }
+.dropsheep-list { list-style: none; margin: 12px 0 16px; padding: 0; }
+.dropsheep-list li { position: relative; padding-left: 26px; margin-bottom: 8px; line-height: 1.55; }
+.dropsheep-list li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 10px; height: 6px; border-left: 2px solid var(--ds-accent); border-bottom: 2px solid var(--ds-accent); transform: rotate(-45deg); }
+
+/* Encomendas (caixa na encomenda do WooCommerce) */
+.dropsheep-order-suppliers h4 { margin: 10px 0 4px; display: flex; align-items: center; }
+.dropsheep-order-suppliers ul { margin: 0 0 8px 18px; list-style: disc; }
+
+/* --------------------------------------------------------------------------
+   Ecrãs pequenos
+   -------------------------------------------------------------------------- */
+@media (max-width: 782px) {
+	.dropsheep-brand { padding-top: 6px; }
+	.dropsheep-brand-actions { margin-left: 0; width: 100%; }
+	.dropsheep-card { padding: 16px; }
+	.dropsheep-card-flush { padding: 0; }
+	.dropsheep-card-flush > .dropsheep-head { padding: 16px; }
+	.dropsheep-card .form-table th { width: auto; padding: 14px 0 4px; }
+	.dropsheep-card .form-table td { padding: 4px 0 14px; }
+	.dropsheep-hero { flex-direction: column; align-items: flex-start; padding: 22px; gap: 16px; }
+	.dropsheep-map .dropsheep-map-in { max-width: none; }
+	.dropsheep-map td.dropsheep-ex { white-space: normal; }
+	.dropsheep-steps li:not(.current) span { display: none; }
+	.dropsheep-wizard-card { padding: 20px; }
+	.dropsheep-savebar { bottom: 0; border-radius: 12px 12px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.dropsheep-preset, .dropsheep-preset-go, .dropsheep-nav a, details.dropsheep-adv > summary::after { transition: none !important; }
+	.dropsheep-screen .wrap .dropsheep-preset:hover { transform: none; }
+}
+
+/* ---- Aviso do site dropsheep.site (as mesmas regras estão no Dropsheep Hub) ---- */
+.dropsheep-hub-banner { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 14px; background: #141414; color: #fff; border: 1px solid #141414; font-size: 13.5px; line-height: 1.45; }
+.dropsheep-hub-banner-body { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.dropsheep-hub-banner-title { font-weight: 700; font-size: 14px; }
+.dropsheep-hub-banner-text { opacity: .86; }
+.dropsheep-hub-banner-btn { flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 9px; background: #fff; color: #141414 !important; font-weight: 600; text-decoration: none !important; }
+.dropsheep-hub-banner-btn:hover { background: #e7f4ec; }
+.dropsheep-hub-banner-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 99px; background: transparent; color: inherit; opacity: .6; font-size: 20px; line-height: 1; cursor: pointer; }
+.dropsheep-hub-banner-x:hover { opacity: 1; background: rgba(255,255,255,.12); }
+.dropsheep-hub-banner--green { background: #1d6b47; border-color: #1d6b47; }
+.dropsheep-hub-banner--wool { background: #fff; color: #2a2927; border-color: #e8e5df; }
+.dropsheep-hub-banner--wool .dropsheep-hub-banner-title { color: #141414; }
+.dropsheep-hub-banner--wool .dropsheep-hub-banner-btn { background: #141414; color: #fff !important; }
+.dropsheep-hub-banner--wool .dropsheep-hub-banner-x:hover { background: #f2f0ec; }
+.dropsheep-hub-banner--warn { background: #fcf1d6; color: #5c3c00; border-color: #f1dca4; }
+.dropsheep-hub-banner--warn .dropsheep-hub-banner-title { color: #3d2800; }
+.dropsheep-hub-banner--warn .dropsheep-hub-banner-btn { background: #3d2800; color: #fff !important; }
+.dropsheep-hub-banner--warn .dropsheep-hub-banner-x:hover { background: rgba(0,0,0,.06); }
+@media (max-width: 782px) {
+	.dropsheep-hub-banner { flex-wrap: wrap; padding-right: 44px; }
+	.dropsheep-hub-banner-x { position: absolute; top: 10px; right: 10px; }
+}
+/* Com imagem de fundo: mais alto e com o texto por cima da imagem. */
+.dropsheep-hub-banner.has-image { min-height: 96px; padding: 22px 24px; background-color: #141414; background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden; isolation: isolate; }
+.dropsheep-hub-banner.has-image .dropsheep-hub-banner-body { flex-direction: column; align-items: flex-start; gap: 4px; }
+.dropsheep-hub-banner.has-image .dropsheep-hub-banner-title { font-size: 17px; }
+.dropsheep-hub-banner.has-overlay { color: #fff; border-color: transparent; }
+.dropsheep-hub-banner.has-overlay::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,20,20,.86) 0%, rgba(20,20,20,.62) 55%, rgba(20,20,20,.28) 100%); }
+.dropsheep-hub-banner.has-overlay .dropsheep-hub-banner-title { color: #fff; }
+.dropsheep-hub-banner.has-overlay .dropsheep-hub-banner-text { opacity: .92; }
+.dropsheep-hub-banner.has-overlay .dropsheep-hub-banner-btn { background: #fff; color: #141414 !important; }
+.dropsheep-hub-banner.has-overlay .dropsheep-hub-banner-x { color: #fff; }
+.dropsheep-hub-banner.has-overlay .dropsheep-hub-banner-x:hover { background: rgba(255,255,255,.16); }
+/* No topo da página, antes do cabeçalho do Dropsheep. */
+.dropsheep-wrap > .dropsheep-hub-banner:first-child { margin: 14px 0 18px; }
+.dropsheep-wrap .dropsheep-hub-banner { margin: 0 0 16px; }
+
+/* Escolha da língua do plugin, no cabeçalho. */
+.dropsheep-lang { display: inline-flex; align-items: center; gap: 4px; margin: 0; color: var(--ds-muted); }
+.dropsheep-lang .dashicons { font-size: 18px; width: 18px; height: 18px; line-height: 18px; }
+.dropsheep-screen .wrap .dropsheep-lang select { min-height: 34px; border-color: transparent; background-color: transparent; box-shadow: none; padding-right: 26px; color: var(--ds-ink); font-weight: 500; width: auto; max-width: 200px; }
+.dropsheep-screen .wrap .dropsheep-lang select:hover { background-color: var(--ds-soft); }
+.dropsheep-screen .wrap .dropsheep-lang select:focus { border-color: var(--ds-ink); background-color: #fff; }
+
+/* ==========================================================================
+   Lite: opções do Dropsheep Pro (visíveis, a cinzento, com etiqueta «Pro»).
+   ========================================================================== */
+.dropsheep-pro-badge { display: inline-block; vertical-align: middle; padding: 1px 7px; border-radius: 999px; background: var(--ds-ink, #141414); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.dropsheep-lite-badge { display: inline-block; vertical-align: middle; padding: 1px 8px; border-radius: 999px; background: var(--ds-accent-soft, #e7f4ec); color: var(--ds-accent-ink, #1d6b47); font-size: 11px; font-weight: 700; line-height: 18px; letter-spacing: .03em; }
+.dropsheep-pro-row th, .dropsheep-pro-row td { opacity: .72; }
+.dropsheep-pro-row th { color: var(--ds-muted); }
+.dropsheep-pro-row:hover th, .dropsheep-pro-row:hover td { opacity: 1; }
+.dropsheep-modes label.dropsheep-pro-opt { cursor: not-allowed; background: var(--ds-soft); border-style: dashed; color: var(--ds-muted); }
+.dropsheep-modes label.dropsheep-pro-opt:hover { border-color: var(--ds-line-2); }
+.dropsheep-card.dropsheep-pro-card { border: 1px dashed var(--ds-line-2); background: linear-gradient(180deg, #fff 0%, var(--ds-soft) 100%); }
+.dropsheep-pro-card h2 { display: flex; align-items: center; gap: 8px; }
+.dropsheep-pro-list { margin: 8px 0 14px; padding: 0; list-style: none; }
+.dropsheep-pro-list li { position: relative; padding-left: 22px; margin: 4px 0; }
+.dropsheep-pro-list li::before { content: "✓"; position: absolute; left: 2px; top: 0; color: var(--ds-accent); font-weight: 700; }
+.dropsheep-pro-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 0; }
+.dropsheep-screen .wrap .button.dropsheep-btn-pro { color: var(--ds-muted); border-style: dashed; }
+.dropsheep-screen .wrap .button.dropsheep-btn-pro .dropsheep-pro-badge { margin-left: 4px; }
+.dropsheep-screen .wrap .dropsheep-nav a.dropsheep-nav-pro { color: var(--ds-accent-ink); }
+.dropsheep-screen .wrap .dropsheep-nav a.dropsheep-nav-pro.is-active { background: var(--ds-accent-ink); color: #fff; }
+.dropsheep-screen .wrap .dropsheep-subtabs a.dropsheep-subtab-pro { color: var(--ds-muted); opacity: .8; }
+.dropsheep-card.dropsheep-pro-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; background: var(--ds-ink); color: #f2f0ec; border-color: var(--ds-ink); }
+.dropsheep-pro-hero > div { flex: 1 1 360px; }
+.dropsheep-screen .wrap .dropsheep-pro-hero h2 { color: #fff; display: flex; align-items: center; gap: 8px; margin-top: 0; }
+.dropsheep-pro-hero .dropsheep-pro-badge { background: var(--ds-accent); }
+.dropsheep-pro-hero p { color: #d9d6cf; }
+.dropsheep-compare td.num, .dropsheep-compare th.num { text-align: center; width: 110px; }
+.dropsheep-compare .dropsheep-yes { color: var(--ds-accent); font-size: 17px; font-weight: 700; }
+.dropsheep-compare .dropsheep-muted { color: var(--ds-line-2); }
+.dropsheep-screen .wrap .dropsheep-pro-hero .button-primary { background: var(--ds-accent); border-color: var(--ds-accent); color: #fff; }
+.dropsheep-screen .wrap .dropsheep-pro-hero .button-primary:hover { background: var(--ds-accent-ink); border-color: var(--ds-accent-ink); color: #fff; }

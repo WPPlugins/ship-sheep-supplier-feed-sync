@@ -1,0 +1,208 @@
+/* Catálogo Dropsheep — backoffice. Tinta e lã, como o logótipo; a seleção é a tinta. */
+.dropsheep-cat, .dropsheep-tray, .dropsheep-drawer {
+	--dc-ink: #141414;
+	--dc-muted: #6f6c66;
+	--dc-line: #e8e5df;
+	--dc-panel: #fff;
+	--dc-bg: #f7f6f3;
+	--dc-link: #1d6b47;
+	--dc-plum: #141414;
+	--dc-plum-soft: #f2f0ec;
+	--dc-ok: #1d6b47;
+	--dc-warn: #c2362b;
+	--dc-r: 12px;
+}
+.dropsheep-cat { color: var(--dc-ink); margin-top: 4px; padding-bottom: 90px; }
+.dropsheep-drawer { color: var(--dc-ink); }
+.dropsheep-tray *, .dropsheep-drawer * { box-sizing: border-box; }
+.dropsheep-cat *, .dropsheep-cat *::before, .dropsheep-cat *::after { box-sizing: border-box; }
+.dropsheep-cat-boot { color: var(--dc-muted); }
+
+/* Cabeçalho */
+.dropsheep-cat-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin-bottom: 16px; }
+.dropsheep-cat-head h2 { margin: 0; padding: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--dc-ink); }
+.dropsheep-cat-head .dropsheep-cat-sub { color: var(--dc-muted); margin: 2px 0 0; }
+.dropsheep-cat-head .dropsheep-cat-head-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+/* Estrutura */
+.dropsheep-cat-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .dropsheep-cat-layout { grid-template-columns: 1fr; } }
+
+/* Filtros */
+.dropsheep-cat-filters { background: var(--dc-panel); border: 1px solid var(--dc-line); border-radius: var(--dc-r); position: sticky; top: 46px; max-height: calc(100vh - 66px); overflow: auto; }
+@media (max-width: 960px) { .dropsheep-cat-filters { position: static; max-height: none; } }
+.dropsheep-cat-fs { border-bottom: 1px solid var(--dc-line); padding: 12px 14px; }
+.dropsheep-cat-fs:last-child { border-bottom: 0; }
+.dropsheep-cat-fs h3 { font-size: 13px; font-weight: 600; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+.dropsheep-cat-fs h3 button { font-weight: 400; }
+.dropsheep-cat-fs label { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0; cursor: pointer; line-height: 1.4; }
+.dropsheep-cat-fs label input { margin: 2px 0 0; flex: none; }
+.dropsheep-cat-fs label .n { flex: 1; min-width: 0; }
+.dropsheep-cat-fs label .c { color: var(--dc-muted); font-size: 12px; }
+.dropsheep-cat-fs input[type=search] { width: 100%; margin-bottom: 6px; }
+.dropsheep-cat-list { max-height: 260px; overflow: auto; margin-right: -6px; padding-right: 6px; }
+.dropsheep-cat-range { display: flex; gap: 6px; align-items: center; }
+.dropsheep-cat-range input { width: 100%; }
+.dropsheep-cat-seg { display: flex; border: 1px solid var(--dc-line); border-radius: 9px; overflow: hidden; }
+.dropsheep-cat-seg button { flex: 1; border: 0; background: #fff; padding: 5px 4px; cursor: pointer; font-size: 12px; color: var(--dc-ink); }
+.dropsheep-cat-seg button + button { border-left: 1px solid var(--dc-line); }
+.dropsheep-cat-seg button[aria-pressed=true] { background: var(--dc-ink); color: #fff; }
+.dropsheep-linkbtn { background: none; border: 0; padding: 0; color: var(--dc-link); cursor: pointer; font-size: 12px; text-decoration: underline; }
+
+/* Árvore de categorias */
+.dropsheep-tree ul { list-style: none; margin: 0 0 0 16px; padding: 0; }
+.dropsheep-tree > ul { margin-left: 0; }
+.dropsheep-tree li { margin: 0; }
+.dropsheep-tree .row { display: flex; align-items: flex-start; gap: 2px; }
+.dropsheep-tree .tog { width: 16px; flex: none; border: 0; background: none; padding: 2px 0 0; cursor: pointer; color: var(--dc-muted); font-size: 10px; line-height: 1.6; }
+.dropsheep-tree .tog:disabled { visibility: hidden; }
+.dropsheep-tree li.closed > ul { display: none; }
+
+/* Barra de ferramentas */
+.dropsheep-cat-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.dropsheep-cat-toolbar input[type=search] { flex: 1 1 260px; min-height: 32px; }
+.dropsheep-cat-toolbar select[data-sup] { max-width: 220px; }
+.dropsheep-cat-toolbar .count { color: var(--dc-muted); margin-right: auto; }
+.dropsheep-cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.dropsheep-chip { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--dc-line); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12px; }
+.dropsheep-chip button { border: 0; background: none; cursor: pointer; color: var(--dc-muted); font-size: 14px; line-height: 1; padding: 0 4px; }
+
+/* Grelha */
+.dropsheep-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(186px, 1fr)); gap: 12px; }
+.dropsheep-pcard { position: relative; background: var(--dc-panel); border: 1px solid var(--dc-line); border-radius: var(--dc-r); display: flex; flex-direction: column; overflow: hidden; }
+.dropsheep-pcard { transition: box-shadow .15s, border-color .15s; }
+.dropsheep-pcard:hover { box-shadow: 0 6px 20px rgba(20, 20, 20, .07); }
+.dropsheep-pcard.sel { border-color: var(--dc-plum); box-shadow: 0 0 0 1px var(--dc-plum); }
+.dropsheep-pcard .pick { position: absolute; top: 8px; left: 8px; z-index: 2; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.92); border: 1px solid var(--dc-line); display: grid; place-items: center; cursor: pointer; }
+.dropsheep-pcard .pick input { margin: 0; }
+.dropsheep-pcard.sel .pick { background: var(--dc-plum); border-color: var(--dc-plum); }
+.dropsheep-pcard .img { display: block; aspect-ratio: 1; background: #fff; border: 0; padding: 0; cursor: zoom-in; border-bottom: 1px solid var(--dc-line); }
+.dropsheep-pcard .img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dropsheep-pcard .img .noimg { display: grid; place-items: center; height: 100%; color: var(--dc-muted); font-size: 12px; }
+.dropsheep-pcard .tags { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; z-index: 1; }
+.dropsheep-tag { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 7px; border-radius: 9px; background: #f0f0f1; color: var(--dc-ink); white-space: nowrap; text-decoration: none; }
+.dropsheep-tag.store { background: #d1f0d9; color: #0a5c22; }
+.dropsheep-tag.sizes { background: #e5eef8; color: #134a7c; }
+.dropsheep-pcard .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.dropsheep-pcard .brand { font-size: 11px; color: var(--dc-muted); }
+.dropsheep-pcard .name { font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--dc-ink); font-size: 13px; }
+.dropsheep-pcard .name:hover { color: var(--dc-link); }
+.dropsheep-pcard .price { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.dropsheep-pcard .price b { font-size: 16px; }
+.dropsheep-pcard .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--dc-muted); }
+.dropsheep-stock-0 { color: var(--dc-warn); }
+.dropsheep-stock-ok { color: var(--dc-ok); }
+.dropsheep-cat-grid.loading { opacity: .5; pointer-events: none; }
+
+/* Paginação */
+.dropsheep-cat-pager { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 20px 0 0; flex-wrap: wrap; }
+.dropsheep-cat-pager .cur { padding: 0 8px; color: var(--dc-muted); }
+
+/* Estados vazios */
+.dropsheep-cat-empty { background: var(--dc-panel); border: 1px dashed var(--dc-line); border-radius: var(--dc-r); padding: 40px 24px; text-align: center; color: var(--dc-muted); }
+.dropsheep-cat-empty h2 { color: var(--dc-ink); margin-top: 0; }
+.dropsheep-cat-empty .button { margin-top: 8px; }
+
+/* Barra de seleção — o elemento com mais presença na página */
+.dropsheep-tray { position: fixed; left: 160px; right: 0; bottom: 0; z-index: 9990; background: var(--dc-plum); color: #fff; display: flex; align-items: center; gap: 12px; padding: 12px 24px; transform: translateY(100%); transition: transform .2s ease; }
+.folded .dropsheep-tray { left: 36px; }
+@media (max-width: 960px) { .dropsheep-tray { left: 36px; } }
+@media (max-width: 782px) { .dropsheep-tray { left: 0; } }
+.dropsheep-tray.on { transform: none; }
+.dropsheep-tray .num { font-size: 18px; font-weight: 600; }
+.dropsheep-tray .sp { flex: 1; }
+.dropsheep-tray .button { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.dropsheep-tray .button:hover, .dropsheep-tray .button:focus { background: rgba(255,255,255,.12); color: #fff; border-color: #fff; }
+.dropsheep-tray .button.solid { background: #fff; color: var(--dc-plum); border-color: #fff; font-weight: 600; }
+.dropsheep-tray .button.solid[disabled] { opacity: .65; cursor: not-allowed; }
+.dropsheep-tray small { opacity: .8; }
+
+/* Painel lateral */
+.dropsheep-drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 99998; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.dropsheep-drawer-bg.on { opacity: 1; pointer-events: auto; }
+.dropsheep-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 100vw); background: #fff; z-index: 99999; transform: translateX(100%); transition: transform .2s ease; display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0,0,0,.18); }
+.dropsheep-drawer.on { transform: none; }
+.dropsheep-drawer header { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--dc-line); padding-top: max(16px, env(safe-area-inset-top)); }
+.dropsheep-drawer header h2 { margin: 0; font-size: 18px; line-height: 1.35; flex: 1; }
+.dropsheep-drawer header .brand { display: block; font-size: 12px; color: var(--dc-muted); font-weight: 400; margin-bottom: 2px; }
+.dropsheep-drawer .x { border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--dc-muted); padding: 0 4px; }
+.dropsheep-drawer .content { overflow: auto; padding: 20px; flex: 1; }
+.dropsheep-drawer footer { border-top: 1px solid var(--dc-line); padding: 12px 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.dropsheep-drawer footer .sp { flex: 1; }
+.dropsheep-pv { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 20px; }
+@media (max-width: 700px) { .dropsheep-pv { grid-template-columns: 1fr; } }
+.dropsheep-gal .main { aspect-ratio: 1; border: 1px solid var(--dc-line); border-radius: var(--dc-r); background: #fff; }
+.dropsheep-gal .main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dropsheep-gal .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+.dropsheep-gal .thumbs button { aspect-ratio: 1; border: 1px solid var(--dc-line); border-radius: 3px; background: #fff; padding: 0; cursor: pointer; }
+.dropsheep-gal .thumbs button[aria-current=true] { border-color: var(--dc-ink); box-shadow: 0 0 0 1px var(--dc-ink); }
+.dropsheep-gal .thumbs img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dropsheep-kv { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.dropsheep-kv th, .dropsheep-kv td { text-align: left; padding: 5px 0; border-bottom: 1px solid #f0f0f1; vertical-align: top; }
+.dropsheep-kv th { color: var(--dc-muted); font-weight: 400; width: 46%; }
+.dropsheep-kv td.big { font-size: 18px; font-weight: 600; }
+.dropsheep-crumbs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+.dropsheep-sizes { width: 100%; border-collapse: collapse; margin: 6px 0 18px; }
+.dropsheep-sizes th, .dropsheep-sizes td { padding: 6px 8px; border-bottom: 1px solid var(--dc-line); text-align: left; }
+.dropsheep-sizes th { font-weight: 600; font-size: 12px; color: var(--dc-muted); }
+.dropsheep-sizes td.num, .dropsheep-sizes th.num { text-align: right; }
+.dropsheep-desc { max-width: 68ch; line-height: 1.6; }
+.dropsheep-desc h3, .dropsheep-cat-h { font-size: 14px; margin: 18px 0 6px; }
+.dropsheep-note { color: var(--dc-muted); font-size: 12px; }
+.dropsheep-sel-list { list-style: none; margin: 0; padding: 0; }
+.dropsheep-sel-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f1; }
+.dropsheep-sel-list img { width: 44px; height: 44px; object-fit: contain; border: 1px solid var(--dc-line); border-radius: 3px; background: #fff; flex: none; }
+.dropsheep-sel-list .t { flex: 1; min-width: 0; }
+.dropsheep-sel-list .t span { display: block; font-size: 12px; color: var(--dc-muted); }
+
+.dropsheep-cat :focus-visible, .dropsheep-drawer :focus-visible, .dropsheep-tray :focus-visible { outline: 2px solid var(--dc-link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dropsheep-tray, .dropsheep-drawer, .dropsheep-drawer-bg { transition: none; } }
+.dropsheep-tray .button.solid[disabled] { color: var(--dc-plum) !important; background: #fff !important; border-color: #fff !important; }
+
+/* Criação na loja (fase 2) */
+.dropsheep-tray .button.solid:not([disabled]) { cursor: pointer; }
+.dropsheep-cr-sum { font-size: 14px; margin-top: 0; }
+.dropsheep-cr-box { border: 1px solid var(--dc-line); border-radius: var(--dc-r); padding: 12px 14px; background: #f6f7f7; margin: 0 0 16px; }
+.dropsheep-cr-box p { margin: 8px 0 0; }
+.dropsheep-cr-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.dropsheep-bar { height: 6px; background: var(--dc-line); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.dropsheep-bar span { display: block; height: 100%; background: var(--dc-link); transition: width .3s ease; }
+.dropsheep-bar.big { height: 10px; border-radius: 5px; margin: 0 0 10px; }
+.dropsheep-bar.big span { background: var(--dc-plum); }
+.dropsheep-warn-t { color: var(--dc-warn); }
+.dropsheep-map select { max-width: 100%; width: 100%; }
+.dropsheep-map td:last-child { min-width: 260px; }
+.dropsheep-map .dropsheep-path { display: block; font-size: 11px; }
+.dropsheep-tag.new { background: #fcf0c8; color: #7a5a00; }
+.dropsheep-tag.st-created { background: #d1f0d9; color: #0a5c22; }
+.dropsheep-tag.st-skipped { background: #f0f0f1; color: var(--dc-muted); }
+.dropsheep-tag.st-error { background: #fbd6d6; color: #8a1f1f; }
+.dropsheep-cr-list { margin: 0 0 6px 18px; list-style: disc; }
+.dropsheep-prog p { margin: 4px 0; }
+.dropsheep-sel-list li .dropsheep-tag { flex: none; }
+@media (prefers-reduced-motion: reduce) { .dropsheep-bar span { transition: none; } }
+
+/* Dropsheep: vários fornecedores */
+.dropsheep-cat-main { min-width: 0; }
+.dropsheep-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; margin: 4px 2px 0 0; vertical-align: baseline; }
+.dropsheep-sup { --c: #777; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 1.5; padding: 0 7px; border-radius: 9px; background: color-mix(in srgb, var(--c) 14%, #fff); color: color-mix(in srgb, var(--c) 70%, #000); border: 1px solid color-mix(in srgb, var(--c) 35%, #fff); white-space: nowrap; }
+.dropsheep-sup::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.dropsheep-tag.multi { background: #efe3f9; color: #4f1f78; }
+.dropsheep-pcard .others { font-size: 11px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; border-top: 1px dashed var(--dc-line); padding-top: 6px; margin-top: 4px; }
+.dropsheep-pcard .others a { text-decoration: none; color: var(--dc-ink); display: inline-flex; gap: 4px; align-items: center; }
+.dropsheep-pcard .others a:hover { color: var(--dc-link); }
+.dropsheep-tree li.root > .row .n { font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; }
+.dropsheep-tree li.root + li.root { margin-top: 6px; }
+.dropsheep-group { margin-bottom: 10px; }
+.dropsheep-dr-title { flex: 1; min-width: 0; }
+.dropsheep-map tr.dropsheep-sup-h td { background: #f6f7f7; font-weight: 600; }
+
+/* 0.2: tabuleiro e painel com cantos e sombras do novo visual */
+.dropsheep-tray { box-shadow: 0 -6px 24px rgba(20, 20, 20, .18); }
+.dropsheep-tray .button.solid { color: var(--dc-ink); }
+.dropsheep-pcard .price b { letter-spacing: -.01em; }
+.dropsheep-cat-filters { box-shadow: 0 1px 2px rgba(20, 20, 20, .04); }
+
+/* Lite: aviso de funções do Dropsheep Pro na caixa de criação. */
+.dropsheep-cr-box.dropsheep-cr-pro { border-style: dashed; background: #f2f0ec; }
+.dropsheep-cat .dropsheep-pro-badge, .dropsheep-drawer .dropsheep-pro-badge, .dropsheep-tray .dropsheep-pro-badge { display: inline-block; vertical-align: middle; padding: 1px 7px; border-radius: 999px; background: #141414; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
